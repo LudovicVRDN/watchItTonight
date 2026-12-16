@@ -7,7 +7,6 @@ import { faBars, faXmark, faRightFromBracket, faUser } from '@fortawesome/free-s
 
 // Liens pour un visiteur non connecté
 const guestLinks: link[] = [
-    { to: '/login', label: 'Se connecter' },
     { to: '/register', label: "S'inscrire" },
     { to: '/about', label: 'A propos' },
 ]

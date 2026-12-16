@@ -1,40 +1,10 @@
-import axios from 'axios'
+
 import { useRef, useEffect, useState } from 'react'
-import type { Movie, TmdbDiscoverResponse } from '../types/movie'
+import type { Movie } from '../types/movie'
 
-const fetchRandomMovies = async (): Promise<Movie[]> => {
-    const randomPage = Math.floor(Math.random() * 10) + 1
+import { getMovies } from '../api/service'
 
-    try {
-        // 1. On stocke le résultat dans la variable "response"
-        const response = await axios.get<TmdbDiscoverResponse>(
-            `https://api.themoviedb.org/3/discover/movie?language=fr-FR&page=${randomPage}&vote_count.gte=10`,
-            {
-                headers: {
-                    Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-                },
-            }
-        )
 
-        // 2. On récupère les films ayant une affiche et on élimine tout doublon (id ou affiche identique)
-        const seenIds = new Set<number>()
-        const seenPosters = new Set<string>()
-        const movies = response.data.results.filter((movie) => {
-            if (!movie.poster_path) return false
-            if (seenIds.has(movie.id) || seenPosters.has(movie.poster_path)) return false
-            seenIds.add(movie.id)
-            seenPosters.add(movie.poster_path)
-            return true
-        })
-        console.log('Random movies fetched:', movies)
-
-        // 3. On retourne les films
-        return movies
-    } catch (error) {
-        console.error('Error fetching random movies:', error)
-        throw error
-    }
-}
 
 const Carrousel = () => {
     const [movies, setMovies] = useState<Movie[]>([])
@@ -46,18 +16,18 @@ const Carrousel = () => {
         scrollLeft: 0,
     })
 
-    // Récupération des films depuis TMDB au montage du composant
+
     useEffect(() => {
-        const getMovies = async (): Promise<void> => {
+        const loadMovies = async (): Promise<void> => {
             try {
-                const randomMovies = await fetchRandomMovies()
+                const randomMovies = await getMovies()
                 setMovies(randomMovies)
             } catch (error) {
                 console.error('Error fetching movies:', error)
             }
         }
 
-        getMovies()
+        loadMovies()
     }, [])
 
     // Calcule scale / opacité de chaque affiche selon sa distance au centre

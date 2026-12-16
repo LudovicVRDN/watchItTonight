@@ -5,6 +5,7 @@ import affiche4 from '../assets/Affiche4.jpg'
 import affiche5 from '../assets/Affiche5.jpg'
 import affiche6 from '../assets/Affiche6.jpg'
 import affiche7 from '../assets/Affiche7.jpg'
+import Button from '../components/Button'
 
 const watchLaterMovies = [
   { id: 1, title: 'Film 1', poster: affiche1 },
@@ -46,12 +47,19 @@ const Dashboard = () => {
             className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
           >
             <option value="">-- Sélectionner un genre --</option>
-            <option value="action" className="text-white">Action</option>
-            <option value="comedy" className="text-white">Comédie</option>
-            <option value="drama" className="text-white">Drame</option>
-            <option value="horror" className="text-white">Horreur</option>
-            <option value="romance" className="text-white">Romance</option>
-            <option value="sci-fi" className="text-white">Science-fiction</option>
+            <option value="28" className="text-white">Action</option>
+            <option value="16" className="text-white">Animation</option>
+            <option value="12" className="text-white">Aventure</option>
+            <option value="35" className="text-white">Comédie</option>
+            <option value="99" className="text-white">Documentaire</option>
+            <option value="18" className="text-white">Drame</option>
+            <option value="10751" className="text-white">Famille</option>
+            <option value="14" className="text-white">Fantastique</option>
+            <option value="27" className="text-white">Horreur</option>
+            <option value="80" className="text-white">Policier</option>
+            <option value="10749" className="text-white">Romance</option>
+            <option value="878" className="text-white">Science-fiction</option>
+            <option value="53" className="text-white">Thriller</option>
           </select>
 
           <label
@@ -75,13 +83,7 @@ const Dashboard = () => {
             <option value="1900-1979" className="text-white">Classiques (avant 1980)</option>
           </select>
 
-          <button
-            type="submit"
-            aria-label="Lancer la recherche de film"
-            className="cursor-pointer rounded-md bg-[#EBB019] px-4 py-2 font-bold text-[#090C2C] transition-colors duration-200 hover:bg-[#D49A00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            Valider
-          </button>
+          <Button textButton='Valider' type='submit' variant='yellow' ariaLabel="Bouton de validation de génération d'une liste de films en fonction du genre et de l'année" />
         </form>
       </section>
 
@@ -111,13 +113,12 @@ const Dashboard = () => {
                     className="h-full w-full object-cover"
                   />
                 </figure>
-                <button
+                <Button
+                  textButton="Je l'ai vu"
                   type="button"
-                  aria-label={`Marquer ${movie.title} comme déjà vu`}
-                  className="w-full cursor-pointer rounded-md border border-[#EBB019] bg-[#090C2C] px-3 py-1.5 text-sm font-bold text-[#EBB019] transition-colors duration-200 hover:bg-[#EBB019] hover:text-[#090C2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  Je l'ai vu
-                </button>
+                  variant="darkblue"
+                  ariaLabel={`Marquer ${movie.title} comme déjà vu`}
+                />
               </article>
             </li>
           ))}
@@ -150,13 +151,12 @@ const Dashboard = () => {
                     className="h-full w-full object-cover"
                   />
                 </figure>
-                <button
+                <Button
+                  textButton="À revoir"
                   type="button"
-                  aria-label={`Retirer ${movie.title} des films déjà vus`}
-                  className="w-full cursor-pointer rounded-md border border-[#EBB019] bg-[#090C2C] px-3 py-1.5 text-sm font-bold text-[#EBB019] transition-colors duration-200 hover:bg-[#EBB019] hover:text-[#090C2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  À revoir
-                </button>
+                  variant="darkblue"
+                  ariaLabel={`Retirer ${movie.title} des films déjà vus`}
+                />
               </article>
             </li>
           ))}

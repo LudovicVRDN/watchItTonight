@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import MainLayout from './components/MainLayout';
 import Registration from './pages/Registration';
 import Dashboard from './pages/Dashboard';
+import About from './pages/About';
 
 function App() {
   return (
@@ -12,8 +13,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Registration />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          {/* <Route path="" element={<Register />} /> */}
-          {/* <Route path="/about" element={<About />} /> */}
+          <Route path="/about" element={<About />} />
         </Routes>
       </MainLayout>
     </BrowserRouter>

@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import Button from '../components/Button'
 import Carrousel from '../components/Carrousel'
 
 const Home = () => {
@@ -46,14 +48,17 @@ const Home = () => {
                         placeholder="Mot de passe"
                         className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
                     />
-                    <button
-                        type="submit"
-                        aria-label="Se connecter à votre compte"
-                        className="self-center rounded-md bg-[#EBB019] px-4 py-2 font-medium text-[#090C2C] transition-colors duration-300 hover:bg-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                        Se connecter
-                    </button>
+                    <Button textButton='Se connecter' type='submit' ariaLabel='Bouton de connexion' variant='yellow' />
                 </form>
+                <p className="text-center text-sm text-slate-300 md:text-base">
+                    Pas encore de compte ?{' '}
+                    <Link
+                        to="/register"
+                        className="font-semibold text-[#EBB019] underline underline-offset-4 transition-colors duration-200 hover:text-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019] rounded-sm"
+                    >
+                        S'inscrire
+                    </Link>
+                </p>
             </section>
             <Carrousel />
         </div>

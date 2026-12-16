@@ -1,8 +1,11 @@
+import { Link } from 'react-router-dom'
+import Button from '../components/Button'
+
 const Registration = () => {
   return (
     <section
       aria-labelledby="register-heading"
-      className="flex max-w-md flex-col gap-25 md:w-full lg:gap-40 mt-10"
+      className="flex max-w-md flex-col gap-25 md:w-full lg:gap-10 mt-10"
     >
       <h1
         id="register-heading"
@@ -57,13 +60,21 @@ const Registration = () => {
           className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 md:h-15 md:w-full  text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
         />
 
-        <button
+        <Button
+          textButton="S'inscrire"
           type="submit"
-          aria-label="Créer mon compte"
-          className="self-center rounded-md bg-[#EBB019] px-4 py-2 font-medium text-[#090C2C] transition-colors duration-300 hover:bg-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-full md:max-w-2/3 md:px-6 md:py-3 md:text-2xl mt-10"
-        >
-          S'inscrire
-        </button>
+          variant="yellow"
+          ariaLabel="Créer mon compte"
+        />
+        <p className="mt-2 text-center text-sm text-slate-300 md:text-base">
+          Déjà un compte ?{' '}
+          <Link
+            to="/"
+            className="rounded-sm font-semibold text-[#EBB019] underline underline-offset-4 transition-colors duration-200 hover:text-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+          >
+            Se connecter
+          </Link>
+        </p>
       </form>
     </section>
   )
