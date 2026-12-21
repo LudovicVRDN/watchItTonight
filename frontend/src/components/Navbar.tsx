@@ -45,7 +45,7 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                         aria-label="WatchItTonight - Retour à l'accueil"
                         aria-current={location.pathname === '/' ? 'page' : undefined}
                         onClick={() => setIsOpen(false)}
-                        className="relative z-50 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+                        className="relative z-50 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
                     >
                         <img src={logo} alt="Logo WatchItTonight" className="h-auto w-24 lg:w-40" />
                     </Link>
@@ -58,21 +58,19 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                         aria-controls="mobile-navigation-menu"
                         aria-haspopup="true"
                         onClick={() => setIsOpen((prev) => !prev)}
-                        className="relative z-50 flex h-10 w-10 items-center justify-center rounded-md text-[#EBB019] drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019] lg:hidden"
+                        className="relative z-50 flex h-10 w-10 items-center justify-center rounded-md text-brand-gold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold lg:hidden"
                     >
                         <FontAwesomeIcon
                             icon={faBars}
                             aria-hidden="true"
-                            className={`absolute text-3xl transition-all duration-300 ease-out ${
-                                isOpen ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
-                            }`}
+                            className={`absolute text-3xl transition-all duration-300 ease-out ${isOpen ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
+                                }`}
                         />
                         <FontAwesomeIcon
                             icon={faXmark}
                             aria-hidden="true"
-                            className={`absolute text-3xl transition-all duration-300 ease-out ${
-                                isOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
-                            }`}
+                            className={`absolute text-3xl transition-all duration-300 ease-out ${isOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
+                                }`}
                         />
                     </button>
 
@@ -80,14 +78,14 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                     <ul
                         role="list"
                         aria-label="Menu principal"
-                        className="hidden items-center gap-6 text-xl font-medium text-[#EBB019] drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:flex"
+                        className="hidden items-center gap-6 text-xl font-medium text-brand-gold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:flex"
                     >
                         {activeLinks.map((link) => (
                             <li key={link.to}>
                                 <Link
                                     to={link.to}
                                     aria-current={location.pathname === link.to ? 'page' : undefined}
-                                    className=" inline-flex items-center gap-2 rounded-sm px-1 transition-colors duration-200 hover:text-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+                                    className=" inline-flex items-center gap-2 rounded-sm px-1 transition-colors duration-200 hover:text-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
                                 >
                                     {link.to === '/profile' && (
                                         <FontAwesomeIcon icon={faUser} aria-hidden="true" className="text-base" />
@@ -103,7 +101,7 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                                     type="button"
                                     onClick={handleLogout}
                                     aria-label="Se déconnecter de votre compte"
-                                    className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#EBB019] bg-[#090C2C]/80 px-3 py-1 text-base font-medium text-[#EBB019] transition-colors duration-200 hover:bg-[#EBB019] hover:text-[#090C2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                    className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-brand-gold bg-brand-navy/80 px-3 py-1 text-base font-medium text-brand-gold transition-colors duration-200 hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                 >
                                     <FontAwesomeIcon icon={faRightFromBracket} aria-hidden="true" />
                                     <span>Déconnexion</span>
@@ -117,16 +115,15 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                 <div
                     id="mobile-navigation-menu"
                     aria-hidden={!isOpen}
-                    className={`overflow-hidden transition-all duration-300 ease-out lg:hidden ${
-                        isOpen
-                            ? 'mt-3 max-h-80 translate-y-0 opacity-100'
-                            : 'pointer-events-none mt-0 max-h-0 -translate-y-2 opacity-0'
-                    }`}
+                    className={`overflow-hidden transition-all duration-300 ease-out lg:hidden ${isOpen
+                        ? 'mt-3 max-h-80 translate-y-0 opacity-100'
+                        : 'pointer-events-none mt-0 max-h-0 -translate-y-2 opacity-0'
+                        }`}
                 >
                     <ul
                         role="list"
                         aria-label="Menu mobile"
-                        className="flex flex-col items-center gap-4 rounded-xl border border-[#EBB019]/40 bg-[#090C2C]/90 py-5 text-lg text-[#EBB019] shadow-xl backdrop-blur-md"
+                        className="flex flex-col items-center gap-4 rounded-xl border border-brand-gold/40 bg-brand-navy/90 py-5 text-lg text-brand-gold shadow-xl backdrop-blur-md"
                     >
                         {activeLinks.map((link) => (
                             <li key={link.to} className="w-full text-center">
@@ -135,7 +132,7 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                                     tabIndex={isOpen ? 0 : -1}
                                     aria-current={location.pathname === link.to ? 'page' : undefined}
                                     onClick={() => setIsOpen(false)}
-                                    className="inline-flex items-center justify-center gap-2 py-1 transition-transform duration-200 hover:scale-105 hover:text-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+                                    className="inline-flex items-center justify-center gap-2 py-1 transition-transform duration-200 hover:scale-105 hover:text-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
                                 >
                                     {link.to === '/profile' && (
                                         <FontAwesomeIcon icon={faUser} aria-hidden="true" className="text-base" />
@@ -152,7 +149,7 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                                     tabIndex={isOpen ? 0 : -1}
                                     onClick={handleLogout}
                                     aria-label="Se déconnecter de votre compte"
-                                    className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#EBB019] bg-[#EBB019] px-4 py-1.5 font-medium text-[#090C2C] transition-colors duration-200 hover:bg-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                    className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-brand-gold bg-brand-gold px-4 py-1.5 font-medium text-brand-navy transition-colors duration-200 hover:bg-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                 >
                                     <FontAwesomeIcon icon={faRightFromBracket} aria-hidden="true" />
                                     <span>Déconnexion</span>

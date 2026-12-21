@@ -4,6 +4,9 @@
 @theme {
     --font-sans: 'Plus Jakarta Sans', sans-serif;
     --font-cinzel: 'Cinzel', serif;
+    --color-brand-navy: #090C2C;
+    --color-brand-gold: #EBB019;
+    --color-brand-gold-hover: #D49E1A;
 }
 
 * {
@@ -15,7 +18,9 @@ body {
     overflow-x: hidden;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: var(--font-cinzel);
     letter-spacing: 0.04em;
 }

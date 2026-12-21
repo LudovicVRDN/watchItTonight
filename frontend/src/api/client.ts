@@ -46,6 +46,9 @@ export async function axiosFetchAPI<T>(
 
     } catch (error) {
         // check if it's axios error and throw error 
+        if (axios.isCancel(error)) {
+            throw error
+        }
         if (axios.isAxiosError(error)) {
             throw new ErrorAPI(error.response?.status ?? 0, error.response?.data?.status_message ?? error.message, error.response?.data)
         }

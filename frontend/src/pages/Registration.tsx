@@ -9,14 +9,14 @@ const Registration = () => {
     >
       <h1
         id="register-heading"
-        className="mb-6 text-center text-4xl font-bold text-[#EBB019] drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)]"
+        className="mb-6 text-center text-4xl font-bold text-brand-gold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)]"
       >
         S'inscrire
       </h1>
       <form
         aria-labelledby="register-heading"
         aria-label="Formulaire d'inscription"
-        className="flex flex-col gap-4 text-[#EBB019]"
+        className="flex flex-col gap-4 text-brand-gold"
       >
         <label htmlFor="email" className="text-2xl font-bold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)]">
           Email:
@@ -29,7 +29,7 @@ const Registration = () => {
           aria-required="true"
           autoComplete="email"
           placeholder="exemple@email.com"
-          className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 md:h-15 md:w-full  text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+          className="rounded-md border border-brand-gold bg-brand-navy/85 px-2 py-1 md:h-15 md:w-full  text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
         />
 
         <label htmlFor="password" className="text-2xl font-bold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)]">
@@ -43,7 +43,7 @@ const Registration = () => {
           aria-required="true"
           autoComplete="new-password"
           placeholder="Votre mot de passe"
-          className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 md:h-15 md:w-full  text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+          className="rounded-md border border-brand-gold bg-brand-navy/85 px-2 py-1 md:h-15 md:w-full  text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
         />
 
         <label htmlFor="confirmPassword" className="text-2xl font-bold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)]">
@@ -57,20 +57,20 @@ const Registration = () => {
           aria-required="true"
           autoComplete="new-password"
           placeholder="Confirmez votre mot de passe"
-          className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 md:h-15 md:w-full  text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+          className="rounded-md border border-brand-gold bg-brand-navy/85 px-2 py-1 md:h-15 md:w-full  text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
         />
 
         <Button
-          textButton="S'inscrire"
+          children="S'inscrire"
           type="submit"
-          variant="yellow"
-          ariaLabel="Créer mon compte"
+
+          aria-label="Créer mon compte"
         />
         <p className="mt-2 text-center text-sm text-slate-300 md:text-base">
           Déjà un compte ?{' '}
           <Link
             to="/"
-            className="rounded-sm font-semibold text-[#EBB019] underline underline-offset-4 transition-colors duration-200 hover:text-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+            className="rounded-sm font-semibold text-brand-gold underline underline-offset-4 transition-colors duration-200 hover:text-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
           >
             Se connecter
           </Link>

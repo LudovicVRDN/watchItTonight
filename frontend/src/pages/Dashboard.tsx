@@ -26,7 +26,7 @@ const Dashboard = () => {
       >
         <h1
           id="dashboard-heading"
-          className="text-2xl font-bold text-[#EBB019] drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:text-4xl mt-5"
+          className="text-2xl font-bold text-brand-gold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:text-4xl mt-5"
         >
           Bienvenue sur WatchItTonight
         </h1>
@@ -36,7 +36,7 @@ const Dashboard = () => {
         >
           <label
             htmlFor="search"
-            className="text-lg font-bold text-[#EBB019] drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:text-2xl"
+            className="text-lg font-bold text-brand-gold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:text-2xl"
           >
             Choisis un genre de film :
           </label>
@@ -44,7 +44,7 @@ const Dashboard = () => {
             id="search"
             name="search"
             aria-label="Choisir un genre de film"
-            className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+            className="rounded-md border border-brand-gold bg-brand-navy/85 px-2 py-1 text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
           >
             <option value="">-- Sélectionner un genre --</option>
             <option value="28" className="text-white">Action</option>
@@ -64,7 +64,7 @@ const Dashboard = () => {
 
           <label
             htmlFor="year"
-            className="text-lg font-bold text-[#EBB019] drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:text-2xl"
+            className="text-lg font-bold text-brand-gold drop-shadow-[0_2px_4px_rgba(9,12,44,0.9)] lg:text-2xl"
           >
             Choisis une époque :
           </label>
@@ -72,7 +72,7 @@ const Dashboard = () => {
             id="year"
             name="year"
             aria-label="Choisir une époque de sortie"
-            className="rounded-md border border-[#EBB019] bg-[#090C2C]/85 px-2 py-1 text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019]"
+            className="rounded-md border border-brand-gold bg-brand-navy/85 px-2 py-1 text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
           >
             <option value="">-- Toutes les époques --</option>
             <option value="2020-2026" className="text-white">Films récents (depuis 2020)</option>
@@ -83,7 +83,7 @@ const Dashboard = () => {
             <option value="1900-1979" className="text-white">Classiques (avant 1980)</option>
           </select>
 
-          <Button textButton='Valider' type='submit' variant='yellow' ariaLabel="Bouton de validation de génération d'une liste de films en fonction du genre et de l'année" />
+          <Button children='Valider' type='submit'  aria-label="Bouton de validation de génération d'une liste de films en fonction du genre et de l'année" />
         </form>
       </section>
 
@@ -91,7 +91,7 @@ const Dashboard = () => {
         aria-labelledby="watch-later-heading"
         className="mt-10 flex w-full max-w-4xl flex-col items-center justify-center gap-4"
       >
-        <h2 id="watch-later-heading" className="text-xl font-bold text-[#EBB019] lg:text-2xl">
+        <h2 id="watch-later-heading" className="text-xl font-bold text-brand-gold lg:text-2xl">
           Les films à regarder plus tard
         </h2>
         <ul
@@ -105,7 +105,7 @@ const Dashboard = () => {
                 aria-label={movie.title}
                 className="flex flex-col items-center gap-2"
               >
-                <figure className="h-60 w-full overflow-hidden rounded-md border border-[#EBB019] bg-[#090C2C]">
+                <figure className="h-60 w-full overflow-hidden rounded-md border border-brand-gold bg-brand-navy">
                   <img
                     src={movie.poster}
                     alt={`Affiche du film ${movie.title}`}
@@ -114,10 +114,10 @@ const Dashboard = () => {
                   />
                 </figure>
                 <Button
-                  textButton="Je l'ai vu"
-                  type="button"
+                  children="Je l'ai vu"
+
                   variant="darkblue"
-                  ariaLabel={`Marquer ${movie.title} comme déjà vu`}
+                  aria-label={`Marquer ${movie.title} comme déjà vu`}
                 />
               </article>
             </li>
@@ -129,7 +129,7 @@ const Dashboard = () => {
         aria-labelledby="watched-heading"
         className="mt-10 flex w-full max-w-4xl flex-col items-center justify-center gap-4"
       >
-        <h2 id="watched-heading" className="text-xl font-bold text-[#EBB019] lg:text-2xl">
+        <h2 id="watched-heading" className="text-xl font-bold text-brand-gold lg:text-2xl">
           Les films déjà vus
         </h2>
         <ul
@@ -143,7 +143,7 @@ const Dashboard = () => {
                 aria-label={movie.title}
                 className="flex flex-col items-center gap-2"
               >
-                <figure className="h-60 w-full overflow-hidden rounded-md border border-[#EBB019] bg-[#090C2C]">
+                <figure className="h-60 w-full overflow-hidden rounded-md border border-brand-gold bg-brand-navy">
                   <img
                     src={movie.poster}
                     alt={`Affiche du film ${movie.title}`}
@@ -152,10 +152,10 @@ const Dashboard = () => {
                   />
                 </figure>
                 <Button
-                  textButton="À revoir"
+                  children="À revoir"
                   type="button"
                   variant="darkblue"
-                  ariaLabel={`Retirer ${movie.title} des films déjà vus`}
+                  aria-label={`Retirer ${movie.title} des films déjà vus`}
                 />
               </article>
             </li>

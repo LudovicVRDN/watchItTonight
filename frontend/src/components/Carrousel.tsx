@@ -1,13 +1,10 @@
 
-import { useRef, useEffect, useState } from 'react'
-import type { Movie } from '../types/movie'
+import { useRef, useEffect } from 'react'
 
-import { getMovies } from '../api/service'
-
-
+import { useDiscoverMovies } from '../hooks/useDiscoverMovies'
+import Button from './Button'
 
 const Carrousel = () => {
-    const [movies, setMovies] = useState<Movie[]>([])
     const trackRef = useRef<HTMLDivElement>(null)
     const dragState = useRef({
         isDown: false,
@@ -16,19 +13,7 @@ const Carrousel = () => {
         scrollLeft: 0,
     })
 
-
-    useEffect(() => {
-        const loadMovies = async (): Promise<void> => {
-            try {
-                const randomMovies = await getMovies()
-                setMovies(randomMovies)
-            } catch (error) {
-                console.error('Error fetching movies:', error)
-            }
-        }
-
-        loadMovies()
-    }, [])
+    const { data, loading, error, refetch } = useDiscoverMovies()
 
     // Calcule scale / opacité de chaque affiche selon sa distance au centre
     const update = (): void => {
@@ -136,7 +121,7 @@ const Carrousel = () => {
 
     useEffect(() => {
         const track = trackRef.current
-        if (!track || movies.length === 0) return
+        if (!track || data.length === 0) return
 
         // Positionne le carrousel au milieu dès que les films sont chargés
         const slides = track.querySelectorAll<HTMLElement>('[data-slide]')
@@ -164,7 +149,16 @@ const Carrousel = () => {
             window.removeEventListener('resize', update)
             if (raf !== null) cancelAnimationFrame(raf)
         }
-    }, [movies])
+    }, [data])
+
+    if (loading) {
+        return <div role='status'><p>Chargement des données...</p></div>
+    } else if (error) {
+        return <div role='alert'>
+            <p>{error}</p>
+            <Button children='Réessayer' variant='yellow' type='button' onClick={refetch} arie-label='Bouton Réessayer' />
+        </div>
+    }
 
     return (
         // Pas de padding vertical : aucune hauteur "morte" sous les affiches
@@ -178,29 +172,29 @@ const Carrousel = () => {
                 role="region"
                 aria-label="Liste des affiches de films, utilisez les flèches gauche et droite pour faire défiler"
                 aria-live="polite"
-                aria-busy={movies.length === 0}
+                aria-busy={loading}
                 tabIndex={0}
                 onKeyDown={handleTrackKeyDown}
                 onMouseDown={handleMouseDown}
                 onMouseMove={handleMouseMove}
                 onMouseUp={handleMouseUpOrLeave}
                 onMouseLeave={handleMouseUpOrLeave}
-                className="relative flex w-full cursor-grab select-none snap-x snap-mandatory items-center overflow-x-auto overflow-y-hidden rounded-lg active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019] scrollbar-none [&::-webkit-scrollbar]:hidden"
+                className="relative flex w-full cursor-grab select-none snap-x snap-mandatory items-center overflow-x-auto overflow-y-hidden rounded-lg active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold scrollbar-none [&::-webkit-scrollbar]:hidden"
             >
                 {/* Espaceur gauche : permet de centrer la 1ère affiche */}
                 <div className="w-[calc(50%-min(26vw,110px))] shrink-0" aria-hidden="true" />
 
-                {movies.map((movie, index) => (
+                {data.map((movie, index) => (
                     <div
                         key={movie.id}
                         data-slide
                         role="group"
                         aria-roledescription="diapositive"
-                        aria-label={`Film ${index + 1} sur ${movies.length} : ${movie.title}`}
+                        aria-label={`Film ${index + 1} sur ${data.length} : ${movie.title}`}
                         tabIndex={0}
                         onClick={handleSlideClick}
                         onKeyDown={handleSlideKeyDown}
-                        className="w-[52vw] max-w-55 shrink-0 cursor-pointer snap-center rounded-2xl px-2 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBB019] md:max-w-60"
+                        className="w-[52vw] max-w-55 shrink-0 cursor-pointer snap-center rounded-2xl px-2 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold md:max-w-60"
                     >
                         <img
                             src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}

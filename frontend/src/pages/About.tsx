@@ -30,7 +30,7 @@ const About = () => {
             >
                 <h1
                     id="about-heading"
-                    className="text-3xl font-bold text-[#EBB019] sm:text-4xl lg:text-5xl"
+                    className="text-3xl font-bold text-brand-gold sm:text-4xl lg:text-5xl"
                 >
                     C'est quoi WatchItTonight ?
                 </h1>
@@ -46,9 +46,9 @@ const About = () => {
             >
                 <article
                     aria-labelledby="about-origin"
-                    className="flex flex-col gap-3 rounded-2xl border border-[#EBB019]/40 bg-[#090C2C]/85 p-6 shadow-xl backdrop-blur-sm sm:p-8"
+                    className="flex flex-col gap-3 rounded-2xl border border-brand-gold/40 bg-brand-navy/85 p-6 shadow-xl backdrop-blur-sm sm:p-8"
                 >
-                    <h2 id="about-origin" className="text-xl font-bold text-[#EBB019] sm:text-2xl">
+                    <h2 id="about-origin" className="text-xl font-bold text-brand-gold sm:text-2xl">
                         Le constat
                     </h2>
                     <p className="text-sm leading-relaxed text-slate-200 sm:text-base lg:text-lg">
@@ -58,9 +58,9 @@ const About = () => {
 
                 <article
                     aria-labelledby="about-mission"
-                    className="flex flex-col gap-3 rounded-2xl border border-[#EBB019]/40 bg-[#090C2C]/85 p-6 shadow-xl backdrop-blur-sm sm:p-8"
+                    className="flex flex-col gap-3 rounded-2xl border border-brand-gold/40 bg-brand-navy/85 p-6 shadow-xl backdrop-blur-sm sm:p-8"
                 >
-                    <h2 id="about-mission" className="text-xl font-bold text-[#EBB019] sm:text-2xl">
+                    <h2 id="about-mission" className="text-xl font-bold text-brand-gold sm:text-2xl">
                         Notre mission
                     </h2>
                     <p className="text-sm leading-relaxed text-slate-200 sm:text-base lg:text-lg">
@@ -73,7 +73,7 @@ const About = () => {
             <section aria-labelledby="about-why" className="flex flex-col gap-6">
                 <h2
                     id="about-why"
-                    className="text-center text-2xl font-bold text-[#EBB019] sm:text-3xl"
+                    className="text-center text-2xl font-bold text-brand-gold sm:text-3xl"
                 >
                     Pourquoi WatchItTonight ?
                 </h2>
@@ -86,15 +86,15 @@ const About = () => {
                     {features.map((feature) => (
                         <li
                             key={feature.title}
-                            className="flex flex-col items-center gap-3 rounded-2xl border border-[#EBB019]/40 bg-[#090C2C]/85 p-6 text-center shadow-lg transition-transform duration-200 hover:-translate-y-1 hover:border-[#EBB019]"
+                            className="flex flex-col items-center gap-3 rounded-2xl border border-brand-gold/40 bg-brand-navy/85 p-6 text-center shadow-lg transition-transform duration-200 hover:-translate-y-1 hover:border-brand-gold"
                         >
                             <div
                                 aria-hidden="true"
-                                className="flex h-12 w-12 items-center justify-center rounded-full border border-[#EBB019]/60 bg-[#EBB019]/10 text-xl text-[#EBB019]"
+                                className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-gold/60 bg-brand-gold/10 text-xl text-brand-gold"
                             >
                                 <FontAwesomeIcon icon={feature.icon} />
                             </div>
-                            <h3 className="text-lg font-bold text-[#EBB019] sm:text-xl">
+                            <h3 className="text-lg font-bold text-brand-gold sm:text-xl">
                                 {feature.title}
                             </h3>
                             <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
@@ -108,7 +108,7 @@ const About = () => {
             {/* Bannière de conclusion + CTA */}
             <section
                 aria-label="Commencer l'expérience"
-                className="flex flex-col items-center gap-5 rounded-2xl border border-[#EBB019]/50 bg-[#090C2C]/90 p-6 text-center shadow-xl sm:p-8"
+                className="flex flex-col items-center gap-5 rounded-2xl border border-brand-gold/50 bg-brand-navy/90 p-6 text-center shadow-xl sm:p-8"
             >
                 <p className="max-w-2xl text-base leading-relaxed font-medium text-slate-100 sm:text-lg lg:text-xl">
                     Installez-vous confortablement, laissez-vous guider par nos suggestions, et passez une excellente soirée ciné avec WatchItTonight 
@@ -116,13 +116,13 @@ const About = () => {
                 <div className="flex flex-wrap items-center justify-center gap-4">
                     <Link
                         to="/register"
-                        className="rounded-md bg-[#EBB019] px-5 py-2.5 font-semibold text-[#090C2C] transition-colors duration-200 hover:bg-[#D49E1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="rounded-md bg-brand-gold px-5 py-2.5 font-semibold text-brand-navy transition-colors duration-200 hover:bg-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                         Créer un compte
                     </Link>
                     <Link
                         to="/"
-                        className="rounded-md border border-[#EBB019] bg-[#090C2C] px-5 py-2.5 font-semibold text-[#EBB019] transition-colors duration-200 hover:bg-[#EBB019] hover:text-[#090C2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="rounded-md border border-brand-gold bg-brand-navy px-5 py-2.5 font-semibold text-brand-gold transition-colors duration-200 hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                         Retour à l'accueil
                     </Link>

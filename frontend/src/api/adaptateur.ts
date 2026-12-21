@@ -1,6 +1,8 @@
-import type { Movie, MovieAPI } from "../types/movie";
+import type { Movie, MovieAPIWithPoster } from "../types/movie";
 
-export function adaptMovies(brut: MovieAPI): Movie {
+
+
+export function adaptMovies(brut: MovieAPIWithPoster): Movie {
     const newObject: Movie = {
         id: brut.id,
         title: brut.title,
