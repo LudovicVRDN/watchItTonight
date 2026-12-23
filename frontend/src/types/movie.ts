@@ -12,7 +12,8 @@ export interface Movie {
     id: number,
     title: string,
     description: string,
-    poster_path: string
+    poster_path: string,
+    watched?: boolean
 }
 
 //Create interface MovieAPI for data Response

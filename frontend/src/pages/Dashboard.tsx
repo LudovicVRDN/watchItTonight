@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import affiche1 from '../assets/Affiche1.jpg'
 import affiche2 from '../assets/Affiche2.jpg'
 import affiche3 from '../assets/Affiche3.jpg'
@@ -6,18 +7,46 @@ import affiche5 from '../assets/Affiche5.jpg'
 import affiche6 from '../assets/Affiche6.jpg'
 import affiche7 from '../assets/Affiche7.jpg'
 import Button from '../components/Button'
+import MoviesShelf from '../components/MoviesShelf'
+import type { Movie } from '../types/movie'
 
-const watchLaterMovies = [
-  { id: 1, title: 'Film 1', poster: affiche1 },
-  { id: 2, title: 'Film 2', poster: affiche2 },
-  { id: 3, title: 'Film 3', poster: affiche3 },
-  { id: 4, title: 'Film 4', poster: affiche4 },
-  { id: 5, title: 'Film 5', poster: affiche5 },
-  { id: 6, title: 'Film 6', poster: affiche6 },
-  { id: 7, title: 'Film 7', poster: affiche7 },
+const initialMovie: Movie[] = [
+  { id: 1, title: 'Film 1', description: "bla bla bla", poster_path: affiche1, watched: false },
+  { id: 2, title: 'Film 2', description: "bla bla bla", poster_path: affiche2, watched: false },
+  { id: 3, title: 'Film 3', description: "bla bla bla", poster_path: affiche3, watched: false },
+  { id: 4, title: 'Film 4', description: "bla bla bla", poster_path: affiche4, watched: false },
+  { id: 5, title: 'Film 5', description: "bla bla bla", poster_path: affiche5, watched: false },
+  { id: 6, title: 'Film 6', description: "bla bla bla", poster_path: affiche6, watched: false },
+  { id: 7, title: 'Film 7', description: "bla bla bla", poster_path: affiche7, watched: false },
 ]
 
+
+
 const Dashboard = () => {
+  const [watched, setWatched] = useState<Movie[]>([])
+  const [watchLaterMovies, setWatchLaterMovies] = useState<Movie[]>(initialMovie)
+
+
+  function handleMarkAsWatched(movieId: number) {
+    const movie = watchLaterMovies.find(movie => movie.id === movieId)
+    if (!movie) {
+      return
+    }
+    setWatchLaterMovies((prev) => prev.filter((m) => m.id !== movieId))
+    setWatched((prev) => [...prev, movie])
+
+  }
+
+  function handleMoveToWatchLater(movieId: number) {
+    const movie = watched.find(movie => movie.id === movieId)
+    if (!movie) {
+      return
+    }
+    setWatched((prev) => prev.filter((m) => m.id !== movieId))
+    setWatchLaterMovies((prev) => [...prev, movie])
+
+  }
+
   return (
     <div className="flex w-full flex-col items-center justify-center gap-4">
       <section
@@ -83,85 +112,34 @@ const Dashboard = () => {
             <option value="1900-1979" className="text-white">Classiques (avant 1980)</option>
           </select>
 
-          <Button children='Valider' type='submit'  aria-label="Bouton de validation de génération d'une liste de films en fonction du genre et de l'année" />
+          <Button
+            type="submit"
+            aria-label="Valider pour générer une liste de films selon le genre et l'époque"
+          >
+            Valider
+          </Button>
         </form>
       </section>
 
-      <section
-        aria-labelledby="watch-later-heading"
-        className="mt-10 flex w-full max-w-4xl flex-col items-center justify-center gap-4"
-      >
-        <h2 id="watch-later-heading" className="text-xl font-bold text-brand-gold lg:text-2xl">
-          Les films à regarder plus tard
-        </h2>
-        <ul
-          role="list"
-          aria-labelledby="watch-later-heading"
-          className="flex w-full items-start gap-6 overflow-x-auto pb-3"
-        >
-          {watchLaterMovies.map((movie) => (
-            <li key={movie.id} className="w-40 shrink-0">
-              <article
-                aria-label={movie.title}
-                className="flex flex-col items-center gap-2"
-              >
-                <figure className="h-60 w-full overflow-hidden rounded-md border border-brand-gold bg-brand-navy">
-                  <img
-                    src={movie.poster}
-                    alt={`Affiche du film ${movie.title}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </figure>
-                <Button
-                  children="Je l'ai vu"
+      <MoviesShelf
+        id="watch-later-heading"
+        title="Films que je veux regarder"
+        movies={watchLaterMovies}
+        actionLabel="Je l'ai vu"
+        onAction={handleMarkAsWatched}
+        emptyMessage="Aucun film à afficher"
+      />
 
-                  variant="darkblue"
-                  aria-label={`Marquer ${movie.title} comme déjà vu`}
-                />
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <MoviesShelf
+        id="watched-heading"
+        title="Films déjà vus"
+        movies={watched}
+        actionLabel="Regarder à nouveau"
+        onAction={handleMoveToWatchLater}
+        emptyMessage="Aucun film à afficher"
+      />
 
-      <section
-        aria-labelledby="watched-heading"
-        className="mt-10 flex w-full max-w-4xl flex-col items-center justify-center gap-4"
-      >
-        <h2 id="watched-heading" className="text-xl font-bold text-brand-gold lg:text-2xl">
-          Les films déjà vus
-        </h2>
-        <ul
-          role="list"
-          aria-labelledby="watched-heading"
-          className="flex w-full items-start gap-6 overflow-x-auto pb-3"
-        >
-          {watchLaterMovies.map((movie) => (
-            <li key={movie.id} className="w-40 shrink-0">
-              <article
-                aria-label={movie.title}
-                className="flex flex-col items-center gap-2"
-              >
-                <figure className="h-60 w-full overflow-hidden rounded-md border border-brand-gold bg-brand-navy">
-                  <img
-                    src={movie.poster}
-                    alt={`Affiche du film ${movie.title}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </figure>
-                <Button
-                  children="À revoir"
-                  type="button"
-                  variant="darkblue"
-                  aria-label={`Retirer ${movie.title} des films déjà vus`}
-                />
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
+
     </div>
   )
 }

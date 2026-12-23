@@ -1,18 +1,18 @@
 import { useState } from 'react'
-import type { link } from '../types/links'
-import { Link, useLocation } from 'react-router-dom'
+import type { NavLinkItem } from '../types/links'
+import { NavLink } from 'react-router-dom'
 import logo from '../assets/logoDarkWatchItTonight.png'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faXmark, faRightFromBracket, faUser } from '@fortawesome/free-solid-svg-icons'
 
 // Liens pour un visiteur non connecté
-const guestLinks: link[] = [
+const guestLinks: NavLinkItem[] = [
     { to: '/register', label: "S'inscrire" },
     { to: '/about', label: 'A propos' },
 ]
 
 // Liens pour un utilisateur connecté
-const userLinks: link[] = [
+const userLinks: NavLinkItem[] = [
     { to: '/movies', label: 'Films' },
     { to: '/watchlist', label: 'Ma liste' },
     { to: '/profile', label: 'Mon profil' },
@@ -26,7 +26,7 @@ interface NavbarProps {
 
 const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
     const [isOpen, setIsOpen] = useState(false)
-    const location = useLocation()
+
 
     const activeLinks = isAuthenticated ? userLinks : guestLinks
 
@@ -40,15 +40,15 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
             <nav aria-label="Navigation principale">
                 <div className="flex items-center justify-between">
                     {/* 1. Le Logo */}
-                    <Link
+                    <NavLink
                         to="/"
+                        end
                         aria-label="WatchItTonight - Retour à l'accueil"
-                        aria-current={location.pathname === '/' ? 'page' : undefined}
                         onClick={() => setIsOpen(false)}
                         className="relative z-50 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
                     >
                         <img src={logo} alt="Logo WatchItTonight" className="h-auto w-24 lg:w-40" />
-                    </Link>
+                    </NavLink>
 
                     {/* 2. Bouton menu burger pour mobile avec rotation fluide */}
                     <button
@@ -82,16 +82,19 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                     >
                         {activeLinks.map((link) => (
                             <li key={link.to}>
-                                <Link
+                                <NavLink
                                     to={link.to}
-                                    aria-current={location.pathname === link.to ? 'page' : undefined}
-                                    className=" inline-flex items-center gap-2 rounded-sm px-1 transition-colors duration-200 hover:text-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                                    className={({ isActive }) =>
+                                        `inline-flex items-center gap-2 rounded-sm px-1 transition-colors duration-200 hover:text-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold ${
+                                            isActive ? 'underline underline-offset-4' : ''
+                                        }`
+                                    }
                                 >
                                     {link.to === '/profile' && (
                                         <FontAwesomeIcon icon={faUser} aria-hidden="true" className="text-base" />
                                     )}
                                     {link.label}
-                                </Link>
+                                </NavLink>
                             </li>
                         ))}
 
@@ -127,18 +130,21 @@ const Navbar = ({ isAuthenticated = false, onLogout }: NavbarProps) => {
                     >
                         {activeLinks.map((link) => (
                             <li key={link.to} className="w-full text-center">
-                                <Link
+                                <NavLink
                                     to={link.to}
                                     tabIndex={isOpen ? 0 : -1}
-                                    aria-current={location.pathname === link.to ? 'page' : undefined}
                                     onClick={() => setIsOpen(false)}
-                                    className="inline-flex items-center justify-center gap-2 py-1 transition-transform duration-200 hover:scale-105 hover:text-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                                    className={({ isActive }) =>
+                                        `inline-flex items-center justify-center gap-2 py-1 transition-transform duration-200 hover:scale-105 hover:text-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold ${
+                                            isActive ? 'underline underline-offset-4' : ''
+                                        }`
+                                    }
                                 >
                                     {link.to === '/profile' && (
                                         <FontAwesomeIcon icon={faUser} aria-hidden="true" className="text-base" />
                                     )}
                                     {link.label}
-                                </Link>
+                                </NavLink>
                             </li>
                         ))}
 
